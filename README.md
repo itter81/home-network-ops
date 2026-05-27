@@ -200,6 +200,13 @@ info-center source default channel loghost log level informational
 
 # 配置 syslog 服务器地址和端口
 info-center loghost <阿里云公网IP> facility local7 port 51140
+
+#示例，我的H3C的POE
+#
+ info-center loghost source Vlan-interface99
+ info-center loghost you-ip port 51140
+ undo info-center logfile enable
+#
 ```
 
 > `facility local7` 要和 `switch.conf` 里的 `local7.*` 对应。
@@ -261,7 +268,7 @@ zcat /data/logs/home/sw/poe/h3c-poe-switch.log-20260526.gz | less
 
 ①  检查交换机是否配置了 syslog 外发：`display info-center`
 
-②  检查阿里云安全组是否放行了 UDP 51140
+②  检查阿里云安全组是否放行了 UDP 51140,不要用默认的UDP即使你放行了也不通，不知道问我为什么，为就是浪费了20分钟排查到底是怎么回事
 
 ③  检查 switch.conf 里的 IP 是否和家里当前公网 IP 一致：
 ```bash
