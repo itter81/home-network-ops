@@ -1,0 +1,4 @@
+local7.* {
+    :fromhost-ip,isequal,"<YOUR_PUBLIC_IP>" /data/logs/home/sw/poe/h3c-poe-switch.log
+    & ~
+}

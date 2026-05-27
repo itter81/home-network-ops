@@ -1,0 +1,13 @@
+/data/logs/home/sw/poe/h3c-poe-switch.log {
+    daily
+    rotate 300
+    compress
+    delaycompress
+    missingok
+    notifempty
+    dateext
+    dateformat -%Y%m%d
+    postrotate
+        /usr/lib/rsyslog/rsyslog-rotate
+    endscript
+}
